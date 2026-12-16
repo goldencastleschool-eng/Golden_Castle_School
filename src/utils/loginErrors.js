@@ -33,7 +33,14 @@ export const getPortalLoginErrorMessage = (requestError, role = "student") => {
   }
 
   if (status === 429) {
-    return "Too many login attempts. Please wait a few minutes, then try again.";
+    const retryAfter = Number(requestError.response?.headers?.["retry-after"]);
+    const waitMessage = Number.isFinite(retryAfter) && retryAfter > 0
+      ? ` Please try again in about ${Math.ceil(retryAfter / 60)} minute${Math.ceil(retryAfter / 60) === 1 ? "" : "s"}.`
+      : " Please wait a few minutes, then try again.";
+
+    return backendMessage
+      ? `${backendMessage}${waitMessage}`
+      : `Too many requests.${waitMessage}`;
   }
 
   if (status === 400) {
