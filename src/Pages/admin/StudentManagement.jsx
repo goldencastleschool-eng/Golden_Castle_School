@@ -36,6 +36,13 @@ const initialStudentForm = {
   discount_amount: "",
   discount_reason: "",
   gender: "",
+  date_of_birth: "",
+  guardian: {
+    full_name: "",
+    phone: "",
+    email: "",
+    address: "",
+  },
   password: "",
 };
 
@@ -56,6 +63,22 @@ const escapeHtml = (value = "") =>
 
 const isActiveStudent = (student) =>
   !student.status || student.status === "active";
+
+const getAgeFromDateOfBirth = (dateOfBirth) => {
+  if (!dateOfBirth) return "";
+
+  const date = new Date(`${dateOfBirth}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const today = new Date();
+  let age = today.getFullYear() - date.getFullYear();
+  const birthdayHasPassed =
+    today.getMonth() > date.getMonth() ||
+    (today.getMonth() === date.getMonth() && today.getDate() >= date.getDate());
+
+  if (!birthdayHasPassed) age -= 1;
+  return age >= 0 ? age : "";
+};
 
 const getStudentFeeEnrollment = (student, session, term = "") => {
   const enrollments = Array.isArray(student.fee_enrollments)
@@ -183,6 +206,13 @@ function StudentManagement() {
           ...initialStudentForm,
           full_name: application.full_name || "",
           gender: application.gender || "",
+          date_of_birth: application.date_of_birth?.slice(0, 10) || "",
+          guardian: {
+            full_name: application.parent_name || "",
+            phone: application.parent_phone || "",
+            email: application.parent_email || "",
+            address: application.address || "",
+          },
           current_session: application.applying_session || "",
           class: application.preferred_class?.name || "",
           class_record: application.preferred_class?._id || "",
@@ -263,6 +293,17 @@ function StudentManagement() {
     }));
   };
 
+  const handleGuardianChange = (event) => {
+    const { name, value } = event.target;
+    setStudentForm((currentForm) => ({
+      ...currentForm,
+      guardian: {
+        ...currentForm.guardian,
+        [name]: value,
+      },
+    }));
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setSubmitting(true);
@@ -287,6 +328,8 @@ function StudentManagement() {
             class_record: studentForm.class_record,
             password: studentForm.password,
             admission_term: studentForm.admission_term,
+            date_of_birth: studentForm.date_of_birth,
+            guardian: studentForm.guardian,
           }
         );
         savedStudent = response.data.student;
@@ -363,6 +406,13 @@ function StudentManagement() {
       discount_amount: currentEnrollment.discount_amount?.toString() || "",
       discount_reason: currentEnrollment.discount_reason || "",
       gender: student.gender || "",
+      date_of_birth: student.date_of_birth?.slice(0, 10) || "",
+      guardian: {
+        full_name: student.guardian?.full_name || "",
+        phone: student.guardian?.phone || "",
+        email: student.guardian?.email || "",
+        address: student.guardian?.address || "",
+      },
       password: "",
     });
     setStatus({ type: "", message: "" });
@@ -701,6 +751,23 @@ function StudentManagement() {
             />
             <input
               className={inputClass}
+              name="date_of_birth"
+              type="date"
+              value={studentForm.date_of_birth}
+              onChange={handleChange}
+              max={new Date().toISOString().slice(0, 10)}
+              required
+            />
+            <div className="rounded-lg border border-primary/10 bg-primary/5 px-5 py-4 text-primary">
+              <p className="text-sm font-semibold text-primary/60">Current age</p>
+              <p className="mt-1 font-extrabold">
+                {studentForm.date_of_birth
+                  ? `${getAgeFromDateOfBirth(studentForm.date_of_birth)} years`
+                  : "Enter date of birth"}
+              </p>
+            </div>
+            <input
+              className={inputClass}
               name="admission_no"
               value={studentForm.admission_no}
               onChange={handleChange}
@@ -727,6 +794,39 @@ function StudentManagement() {
                 </option>
               ))}
             </select>
+            <input
+              className={inputClass}
+              name="full_name"
+              value={studentForm.guardian.full_name}
+              onChange={handleGuardianChange}
+              placeholder="Parent or guardian full name"
+              required
+            />
+            <input
+              className={inputClass}
+              name="phone"
+              type="tel"
+              value={studentForm.guardian.phone}
+              onChange={handleGuardianChange}
+              placeholder="Parent or guardian phone number"
+              required
+            />
+            <input
+              className={inputClass}
+              name="email"
+              type="email"
+              value={studentForm.guardian.email}
+              onChange={handleGuardianChange}
+              placeholder="Parent or guardian email (optional)"
+            />
+            <textarea
+              className={`${inputClass} min-h-24 md:col-span-2`}
+              name="address"
+              value={studentForm.guardian.address}
+              onChange={handleGuardianChange}
+              placeholder="Home address"
+              required
+            />
             <select
               className={inputClass}
               name="class_record"

@@ -104,3 +104,63 @@ button:disabled {
     --color-background: #E5D1D0;
     --font-logoFont: "Open Sans", sans-serif;
   }
+
+/* Shared portal design system: keep the school palette consistent across roles. */
+:root {
+    --ui-surface: var(--color-secondary);
+    --ui-on-surface: var(--color-primary);
+    --ui-muted: color-mix(in srgb, var(--color-primary) 72%, transparent);
+    --ui-border: color-mix(in srgb, var(--color-primary) 16%, transparent);
+    --ui-focus-ring: color-mix(in srgb, var(--color-button) 30%, transparent);
+    --ui-danger: #b42318;
+}
+
+.ui-page-header__eyebrow {
+    color: var(--color-button);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ui-card {
+    border: 1px solid var(--ui-border);
+    border-radius: 1rem;
+    background: var(--ui-surface);
+    color: var(--ui-on-surface);
+    box-shadow: 0 12px 28px rgb(105 20 14 / 14%);
+}
+
+.ui-input {
+    width: 100%;
+    border: 1px solid var(--ui-border);
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--color-primary) 7%, var(--color-secondary));
+    color: var(--ui-on-surface);
+    padding: 0.75rem 1rem;
+    outline: none;
+}
+
+.ui-input::placeholder { color: var(--ui-muted); }
+.ui-input:focus { border-color: var(--color-button); box-shadow: 0 0 0 3px var(--ui-focus-ring); }
+
+.ui-button-primary, .ui-button-secondary, .ui-button-danger {
+    border-radius: 0.7rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.ui-button-primary { background: var(--color-button); color: var(--color-secondary); }
+.ui-button-primary:hover:not(:disabled) { transform: translateY(-1px); background: var(--color-primary); }
+.ui-button-secondary { background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--ui-on-surface); }
+.ui-button-secondary:hover:not(:disabled) { background: var(--color-primary); color: var(--color-secondary); }
+.ui-button-danger { background: var(--ui-danger); color: white; }
+.ui-button-danger:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(0.92); }
+.ui-button-primary:disabled, .ui-button-secondary:disabled, .ui-button-danger:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.ui-status { border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.875rem; font-weight: 800; text-transform: capitalize; }
+.ui-status--pending { background: var(--color-button); color: var(--color-secondary); }
+.ui-status--approved { background: var(--color-primary); color: var(--color-secondary); }
+.ui-status--rejected { border: 1px solid var(--color-primary); color: var(--ui-on-surface); }
+
+.ui-notice { border: 1px solid color-mix(in srgb, var(--color-button) 40%, transparent); border-radius: 0.7rem; background: var(--ui-surface); color: var(--ui-on-surface); }

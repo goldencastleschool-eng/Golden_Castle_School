@@ -20,7 +20,7 @@ function AdminDeleteModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-modal-title"
-        className="w-full max-w-lg rounded-[2rem] border border-primary/15 bg-secondary p-6 text-primary shadow-2xl"
+        className="ui-card w-full max-w-lg rounded-[2rem] p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
@@ -42,7 +42,7 @@ function AdminDeleteModal({
             onClick={onCancel}
             disabled={loading}
             aria-label="Close delete confirmation"
-            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary/10 text-primary transition duration-300 hover:bg-primary hover:text-secondary disabled:cursor-not-allowed disabled:opacity-60"
+            className="ui-button-secondary flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center p-0"
           >
             <FaXmark />
           </button>
@@ -59,7 +59,7 @@ function AdminDeleteModal({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="cursor-pointer rounded-2xl bg-primary/10 px-5 py-4 font-bold text-primary transition duration-300 hover:bg-primary hover:text-secondary disabled:cursor-not-allowed disabled:opacity-60"
+            className="ui-button-secondary cursor-pointer rounded-2xl px-5 py-4"
           >
             Cancel
           </button>
@@ -67,7 +67,7 @@ function AdminDeleteModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="flex cursor-pointer items-center justify-center gap-3 rounded-2xl bg-red-600 px-5 py-4 font-bold text-white shadow-xl transition duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70"
+            className="ui-button-danger flex cursor-pointer items-center justify-center gap-3 rounded-2xl px-5 py-4 shadow-xl"
           >
             <FaTrashCan />
             {loading ? "Deleting..." : confirmLabel}

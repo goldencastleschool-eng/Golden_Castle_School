@@ -10,6 +10,7 @@ import {
   FaGraduationCap,
   FaReceipt,
   FaRightFromBracket,
+  FaUserPen,
   FaXmark,
 } from "react-icons/fa6";
 
@@ -39,6 +40,11 @@ const studentLinks = [
     label: "Settings",
     path: "/student/settings",
     icon: <FaGear />,
+  },
+  {
+    label: "Profile Update",
+    path: "/student/profile-update",
+    icon: <FaUserPen />,
   },
 ];
 

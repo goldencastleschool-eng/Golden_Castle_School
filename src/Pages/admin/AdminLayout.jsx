@@ -25,6 +25,7 @@ import {
   FaReceipt,
   FaRightFromBracket,
   FaUserGraduate,
+  FaUserPen,
   FaUserShield,
   FaXmark,
 } from "react-icons/fa6";
@@ -58,6 +59,11 @@ const adminLinks = [
     label: "Students",
     path: "/admin/students",
     icon: <FaUserGraduate />,
+  },
+  {
+    label: "Profile Requests",
+    path: "/admin/profile-update-requests",
+    icon: <FaUserPen />,
   },
   {
     label: "Admissions",

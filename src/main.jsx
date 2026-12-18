@@ -60,6 +60,9 @@ const StudentResult = lazy(() => import("./Pages/student/StudentResult.jsx"));
 const StudentSettings = lazy(() =>
   import("./Pages/student/StudentSettings.jsx")
 );
+const ProfileUpdateRequest = lazy(() =>
+  import("./Pages/student/ProfileUpdateRequest.jsx")
+);
 const TeacherLayout = lazy(() => import("./Pages/teacher/TeacherLayout.jsx"));
 const TeacherBroadsheets = lazy(() =>
   import("./Pages/teacher/TeacherBroadsheets.jsx")
@@ -90,6 +93,9 @@ const ClassManagement = lazy(() =>
 const ClassCoverage = lazy(() => import("./Pages/admin/ClassCoverage.jsx"));
 const StudentManagement = lazy(() =>
   import("./Pages/admin/StudentManagement.jsx")
+);
+const ProfileUpdateRequests = lazy(() =>
+  import("./Pages/admin/ProfileUpdateRequests.jsx")
 );
 const TeacherManagement = lazy(() =>
   import("./Pages/admin/TeacherManagement.jsx")
@@ -313,6 +319,10 @@ const router = createBrowserRouter([
             path: "settings",
             element: <StudentSettings />,
           },
+          {
+            path: "profile-update",
+            element: <ProfileUpdateRequest />,
+          },
         ],
       },
 
@@ -388,6 +398,10 @@ const router = createBrowserRouter([
           {
             path: "students",
             element: <StudentManagement />,
+          },
+          {
+            path: "profile-update-requests",
+            element: <ProfileUpdateRequests />,
           },
           {
             path: "admissions",

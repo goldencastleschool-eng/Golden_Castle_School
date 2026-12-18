@@ -30,17 +30,11 @@ function AdminNotification({ status, onDismiss }) {
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-auto flex items-start gap-4 rounded-2xl border px-5 py-4 text-secondary shadow-2xl backdrop-blur-md ${
-          isSuccess
-            ? "border-green-500/30 bg-green-100/95"
-            : "border-red-500/30 bg-red-100/95"
-        }`}
+        className="ui-card pointer-events-auto flex items-start gap-4 px-5 py-4 backdrop-blur-md"
       >
         <div
-          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg ${
-            isSuccess
-              ? "bg-green-600 text-white"
-              : "bg-red-600 text-white"
+          className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg text-secondary ${
+            isSuccess ? "bg-button" : "bg-primary"
           }`}
         >
           {isSuccess ? <FaCircleCheck /> : <FaCircleExclamation />}
@@ -59,7 +53,7 @@ function AdminNotification({ status, onDismiss }) {
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss notification"
-          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-secondary/10 text-secondary transition duration-300 hover:bg-secondary hover:text-primary"
+          className="ui-button-secondary flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center p-0"
         >
           <FaXmark />
         </button>
